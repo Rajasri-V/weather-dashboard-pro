@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Dashboard Pro</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="title-row">
+        <h1>Weather Dashboard</h1>
+        <span id="cache-badge" class="cache-badge hidden">Cached</span>
+      </div>
+
+      <div class="controls">
+        <div class="search-wrapper">
+          <form id="search-form" class="search-form" autocomplete="off">
+            <input type="text" id="city-input" placeholder="Search any city..." required />
+            <button type="submit">Search</button>
+          </form>
+          <ul id="suggestions-list" class="suggestions hidden"></ul>
+        </div>
+        <button id="geo-btn" type="button" title="Use my location">Use Location</button>
+        <button id="unit-toggle" type="button" class="unit-btn">°C / °F (Metric)</button>
+      </div>
+
+      <div id="recent-searches" class="recent-searches hidden"></div>
+    </header>
+
+    <p id="status-msg" class="status-msg"></p>
+
+    <!-- Skeleton Loader -->
+    <div id="skeleton-loader" class="hidden">
+      <div class="skeleton skeleton-hero"></div>
+      <div class="skeleton skeleton-strip"></div>
+      <div class="skeleton-grid">
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+    </div>
+
+    <!-- Main Weather Content -->
+    <div id="weather-content" class="hidden">
+      <!-- Current Weather -->
+      <section class="card current-card">
+        <div class="current-top">
+          <div>
+            <h2 id="city-name"></h2>
+            <p id="weather-desc" class="desc"></p>
+          </div>
+          <img id="weather-icon" alt="Weather icon" />
+        </div>
+
+        <div class="current-temp-row">
+          <span id="temperature" class="current-temp"></span>
+          <span id="aqi-badge" class="aqi-badge hidden"></span>
+        </div>
+
+        <div class="details">
+          <div><span>Feels like</span><strong id="feels-like"></strong></div>
+          <div><span>Humidity</span><strong id="humidity"></strong></div>
+          <div><span>Wind</span><strong id="wind-speed"></strong></div>
+          <div><span>Pressure</span><strong id="pressure"></strong></div>
+          <div><span>Visibility</span><strong id="visibility"></strong></div>
+          <div><span>Cloudiness</span><strong id="clouds"></strong></div>
+        </div>
+      </section>
+
+      <!-- Air Quality & Daylight Row -->
+      <div class="info-grid">
+        <section class="card aqi-card">
+          <h3>Air Quality</h3>
+          <div class="aqi-main">
+            <strong id="aqi-status">--</strong>
+            <span id="aqi-sub" class="muted"></span>
+          </div>
+          <div class="pollutants">
+            <div><span>PM2.5</span><strong id="pm25">--</strong></div>
+            <div><span>PM10</span><strong id="pm10">--</strong></div>
+          </div>
+        </section>
+
+        <section class="card daylight-card">
+          <h3>Sunrise & Sunset</h3>
+          <div class="daylight-times">
+            <div><span>Sunrise</span><strong id="sunrise">--</strong></div>
+            <div><span>Sunset</span><strong id="sunset">--</strong></div>
+          </div>
+          <div class="progress-track">
+            <div id="daylight-fill" class="progress-fill"></div>
+          </div>
+          <p id="daylight-label" class="muted small"></p>
+        </section>
+      </div>
+
+      <!-- 24-Hour Temperature Chart -->
+      <section class="card chart-card">
+        <h3>24-Hour Temperature Trend</h3>
+        <div class="chart-wrapper">
+          <canvas id="temp-chart"></canvas>
+        </div>
+      </section>
+
+      <!-- Hourly Forecast Strip -->
+      <section class="section-block">
+        <h3>Next 24 Hours</h3>
+        <div id="hourly-strip" class="hourly-strip"></div>
+      </section>
+
+      <!-- 5-Day Forecast -->
+      <section class="section-block">
+        <h3>5-Day Forecast</h3>
+        <div id="forecast-grid" class="forecast-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
